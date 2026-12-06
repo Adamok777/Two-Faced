@@ -13,16 +13,65 @@
         <nav class="site-nav" aria-label="Main navigation">
             <ul>
                 <li><a href="#top" aria-current="location"><span>Top</span></a></li>
-                <li><span class="nav-placeholder" role="link" aria-disabled="true"><span>Latest News</span></span></li>
-                <li><span class="nav-placeholder" role="link" aria-disabled="true"><span>Trailers</span></span></li>
-                <li><span class="nav-placeholder" role="link" aria-disabled="true"><span>About us</span></span></li>
-                <li><span class="nav-placeholder" role="link" aria-disabled="true"><span>Story</span></span></li>
-                <li><span class="nav-placeholder" role="link" aria-disabled="true"><span>Characters</span></span></li>
-                <li><span class="nav-placeholder" role="link" aria-disabled="true"><span>Locations</span></span></li>
-                <li><span class="nav-placeholder" role="link" aria-disabled="true"><span>Gameplay</span></span></li>
-                <li><span class="nav-placeholder" role="link" aria-disabled="true"><span>Products</span></span></li>
+                <li><a href="news.html"><span>Latest News</span></a></li>
+                <li><a href="about.html"><span>About Us</span></a></li>
+                <li><a href="#story"><span>Story</span></a></li>
+                <li><a href="#characters"><span>Characters</span></a></li>
+                <li><a href="#locations"><span>Locations</span></a></li>
+                <li><a href="products.html"><span>Products</span></a></li>
             </ul>
         </nav>
     </header>
+
+    <main>
+        <section class="game-intro" aria-labelledby="game-title">
+            <h1 id="game-title">Two Faced</h1>
+            <p>A first-person horror game set in Vienna.</p>
+        </section>
+
+        <div class="game-sections">
+            <section id="story" aria-labelledby="story-title" tabindex="-1">
+                <h2 id="story-title">Story</h2>
+                <p>You find notes and listen to recordings that are hard to make out. You have to work out what to believe and decide when Dylan should tell the truth or put on an act.</p>
+            </section>
+            <section id="characters" aria-labelledby="characters-title" tabindex="-1">
+                <h2 id="characters-title">Characters</h2>
+                <p><strong>Dylan, 20.</strong> You play as him and hear what he’s thinking as he tries to figure out what’s going on.</p>
+            </section>
+            <section id="locations" aria-labelledby="locations-title" tabindex="-1">
+                <h2 id="locations-title">Locations</h2>
+                <p>The game takes place in Vienna, Austria. Some scenes take you through empty hallways, a playground and a subway tunnel.</p>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        const navigation = document.querySelector(".site-nav");
+        const sectionLinks = navigation.querySelectorAll("a");
+
+        function updateNavigationPosition() {
+            navigation.classList.toggle("is-side-nav", window.scrollY > 24);
+        }
+
+        function updateCurrentSection() {
+            const currentSection = window.location.hash || "#top";
+            for (const link of sectionLinks) {
+                if (link.hash === currentSection) {
+                    link.setAttribute("aria-current", "location");
+                } else {
+                    link.removeAttribute("aria-current");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", updateNavigationPosition, { passive: true });
+        window.addEventListener("pageshow", updateNavigationPosition);
+        window.addEventListener("hashchange", () => {
+            updateNavigationPosition();
+            updateCurrentSection();
+        });
+        updateNavigationPosition();
+        updateCurrentSection();
+    </script>
 </body>
 </html>

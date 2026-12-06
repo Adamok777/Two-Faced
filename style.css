@@ -6,13 +6,25 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: "Barlow Condensed";
+    src: url("fonts/BarlowCondensed-SemiBold.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+}
+
 :root {
     --obsidian: #100d10;
     --warm-ivory: #f2e8da;
-    --deep-crimson: #b51f3f;
-    --crimson-highlight: color-mix(in srgb, var(--deep-crimson) 70%, var(--warm-ivory));
+    --crimson-highlight: #c7676d;
+    --muted-ivory: #b9aba6;
+    --section-rule: #3a3033;
+    --heading-font: "Barlow Condensed", "Arial Narrow", sans-serif;
     --header-height: 5.25rem;
     --page-gutter: clamp(1rem, 4vw, 4.5rem);
+    --side-nav-width: clamp(7rem, 14vw, 11rem);
+    --side-nav-top: clamp(1.25rem, 15vh, 8rem);
 
     color-scheme: dark;
     background: var(--obsidian);
@@ -51,8 +63,7 @@ body {
     font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace;
     font-size: 0.875rem;
     font-weight: 400;
-    letter-spacing: 0.035em;
-    text-transform: uppercase;
+    letter-spacing: 0.015em;
 }
 
 .site-nav ul {
@@ -65,22 +76,22 @@ body {
     list-style: none;
 }
 
-.site-nav li > :is(a, .nav-placeholder) {
+.site-nav a {
     display: block;
     padding-block: 0.45rem;
     white-space: nowrap;
 }
 
-.site-nav a[aria-current="location"] {
+.site-nav a[aria-current] {
     color: var(--crimson-highlight);
 }
 
-.site-nav li > :is(a, .nav-placeholder) span {
+.site-nav a span {
     position: relative;
     display: inline-block;
 }
 
-.site-nav li > :is(a, .nav-placeholder) span::after {
+.site-nav a span::after {
     position: absolute;
     inset-inline: 0;
     inset-block-end: -0.15em;
@@ -92,9 +103,28 @@ body {
     transition: transform 280ms ease;
 }
 
-.site-nav li > :is(a, .nav-placeholder):is(:hover, :focus-visible) span::after {
+.site-nav a:is(:hover, :focus-visible) span::after {
     transform: scaleX(1);
     transform-origin: left center;
+}
+
+.site-nav.is-side-nav ul {
+    position: fixed;
+    z-index: 1;
+    inset-block-start: var(--side-nav-top);
+    inset-inline-end: var(--page-gutter);
+    display: block;
+    width: var(--side-nav-width);
+    max-height: calc(100dvh - var(--side-nav-top) - 1rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-inline: 0.25rem;
+    box-sizing: border-box;
+    text-align: end;
+}
+
+.site-nav.is-side-nav a {
+    padding-inline-end: 0.5rem;
 }
 
 .studio-name:hover {
@@ -105,6 +135,106 @@ body {
 .site-header a:focus-visible {
     outline: 2px solid var(--warm-ivory);
     outline-offset: 2px;
+}
+
+.site-nav.is-side-nav a:focus-visible {
+    outline-offset: -2px;
+}
+
+main section {
+    scroll-margin-top: 1.25rem;
+}
+
+.game-intro {
+    padding: clamp(3.5rem, 10vh, 7rem) var(--page-gutter) clamp(2.25rem, 6vh, 4.5rem);
+    padding-inline-end: calc(var(--page-gutter) + var(--side-nav-width));
+}
+
+.game-intro h1,
+.standalone-page h1,
+.standalone-page h2,
+.game-sections h2 {
+    margin: 0;
+    font-family: var(--heading-font);
+    font-weight: 600;
+    line-height: 1;
+}
+
+.game-intro h1 {
+    font-size: clamp(3.25rem, 10vw, 8rem);
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+}
+
+.game-intro p,
+.game-sections p,
+.standalone-page p {
+    max-width: 46ch;
+    margin: 1rem 0 0;
+    color: var(--muted-ivory);
+    line-height: 1.55;
+}
+
+.standalone-page {
+    padding: clamp(3.5rem, 10vh, 7rem) var(--page-gutter);
+}
+
+.standalone-page h1 {
+    font-size: clamp(2.75rem, 6vw, 4.5rem);
+}
+
+.page-entry {
+    margin-block-start: 2rem;
+}
+
+.page-entry h2 {
+    font-size: clamp(1.65rem, 3vw, 2.4rem);
+}
+
+.product-details {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.6rem 1.25rem;
+    margin-block: 1.5rem 0;
+}
+
+.product-details dd {
+    margin: 0;
+    color: var(--muted-ivory);
+}
+
+.game-sections {
+    max-width: 49rem;
+    padding-inline: var(--page-gutter);
+    padding-inline-end: calc(var(--page-gutter) + var(--side-nav-width));
+    padding-bottom: clamp(3rem, 9vh, 6rem);
+}
+
+.game-sections section {
+    display: grid;
+    grid-template-columns: minmax(7rem, 1fr) 3fr;
+    align-items: baseline;
+    gap: 0.65rem 2rem;
+    padding-block: clamp(1.75rem, 4vh, 3rem);
+    border-block-start: 1px solid var(--section-rule);
+}
+
+.game-sections h2 {
+    font-size: clamp(1.65rem, 3vw, 2.4rem);
+}
+
+.game-sections p {
+    margin: 0;
+}
+
+.game-sections section:target h2 {
+    color: var(--crimson-highlight);
+}
+
+@media (max-width: 36rem) {
+    .game-sections section {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 56rem) {
