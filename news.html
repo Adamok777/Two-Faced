@@ -5,10 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Latest News | Two Faced</title>
     <link rel="stylesheet" href="style.css">
+    <script src="studio-fluid.js" defer></script>
+    <script src="page-motion.js" defer></script>
+    <script src="cookie-consent.js" defer></script>
 </head>
 <body id="top">
     <header class="site-header">
-        <a class="studio-name" href="index.html#top">Absurd Studio</a>
+        <a class="studio-name" href="index.html#top">
+            <img src="images/absurd-studio-logo.svg" width="768" height="154" alt="Absurd Studio">
+            <img class="studio-name-fill" src="images/absurd-studio-logo-fill.svg" width="768" height="154" alt="" aria-hidden="true">
+        </a>
 
         <nav class="site-nav" aria-label="Main navigation">
             <ul>
@@ -18,14 +24,16 @@
                 <li><a href="index.html#story"><span>Story</span></a></li>
                 <li><a href="index.html#characters"><span>Characters</span></a></li>
                 <li><a href="index.html#locations"><span>Locations</span></a></li>
+                <li><a href="index.html#tapes"><span>VHS Chapters</span></a></li>
                 <li><a href="products.html"><span>Products</span></a></li>
+                <li><a href="products.html#basket"><span>Basket</span></a></li>
             </ul>
         </nav>
     </header>
 
     <main class="standalone-page">
-        <h1>Latest News</h1>
-        <article class="page-entry" aria-labelledby="first-look-title">
+        <h1 data-reveal>Latest News</h1>
+        <article class="page-entry" aria-labelledby="first-look-title" data-reveal>
             <h2 id="first-look-title">A first look at Two Faced</h2>
             <p>Here’s one scene I have planned. Dylan is in a subway tunnel when he hears a train in the distance. You have to decide where to go before you can see what’s coming.</p>
         </article>

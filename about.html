@@ -5,10 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>About Us | Two Faced</title>
     <link rel="stylesheet" href="style.css">
+    <script src="studio-fluid.js" defer></script>
+    <script src="page-motion.js" defer></script>
+    <script src="cookie-consent.js" defer></script>
 </head>
 <body id="top">
     <header class="site-header">
-        <a class="studio-name" href="index.html#top">Absurd Studio</a>
+        <a class="studio-name" href="index.html#top">
+            <img src="images/absurd-studio-logo.svg" width="768" height="154" alt="Absurd Studio">
+            <img class="studio-name-fill" src="images/absurd-studio-logo-fill.svg" width="768" height="154" alt="" aria-hidden="true">
+        </a>
 
         <nav class="site-nav" aria-label="Main navigation">
             <ul>
@@ -18,15 +24,17 @@
                 <li><a href="index.html#story"><span>Story</span></a></li>
                 <li><a href="index.html#characters"><span>Characters</span></a></li>
                 <li><a href="index.html#locations"><span>Locations</span></a></li>
+                <li><a href="index.html#tapes"><span>VHS Chapters</span></a></li>
                 <li><a href="products.html"><span>Products</span></a></li>
+                <li><a href="products.html#basket"><span>Basket</span></a></li>
             </ul>
         </nav>
     </header>
 
     <main class="standalone-page">
-        <h1>About Us</h1>
-        <p>I’m making <cite>Two Faced</cite> on my own under the name Absurd Studio. It’s a psychological horror game set in Vienna.</p>
-        <p>I picked the name because Dylan can tell people what he really thinks or pretend to be someone else.</p>
+        <h1 data-reveal>About Us</h1>
+        <p data-reveal>I’m making <cite>Two Faced</cite> on my own under the name Absurd Studio. It’s a psychological horror game set in Vienna.</p>
+        <p data-reveal>I picked the name because Dylan can tell people what he really thinks or pretend to be someone else.</p>
     </main>
 </body>
 </html>

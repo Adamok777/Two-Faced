@@ -5,10 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Products | Two Faced</title>
     <link rel="stylesheet" href="style.css">
+    <script src="studio-fluid.js" defer></script>
+    <script src="page-motion.js" defer></script>
+    <script src="cookie-consent.js" defer></script>
+    <script src="shop.js" defer></script>
 </head>
 <body id="top">
     <header class="site-header">
-        <a class="studio-name" href="index.html#top">Absurd Studio</a>
+        <a class="studio-name" href="index.html#top">
+            <img src="images/absurd-studio-logo.svg" width="768" height="154" alt="Absurd Studio">
+            <img class="studio-name-fill" src="images/absurd-studio-logo-fill.svg" width="768" height="154" alt="" aria-hidden="true">
+        </a>
 
         <nav class="site-nav" aria-label="Main navigation">
             <ul>
@@ -18,20 +25,107 @@
                 <li><a href="index.html#story"><span>Story</span></a></li>
                 <li><a href="index.html#characters"><span>Characters</span></a></li>
                 <li><a href="index.html#locations"><span>Locations</span></a></li>
+                <li><a href="index.html#tapes"><span>VHS Chapters</span></a></li>
                 <li><a href="products.html" aria-current="page"><span>Products</span></a></li>
+                <li><a href="#basket"><span>Basket</span></a></li>
             </ul>
         </nav>
     </header>
 
-    <main class="standalone-page">
-        <h1>Products</h1>
-        <section class="page-entry" aria-labelledby="product-title">
-            <h2 id="product-title">Two Faced</h2>
-            <dl class="product-details">
-                <dt>Planned playtime</dt>
-                <dd>7–9 hours</dd>
-            </dl>
-        </section>
+    <main class="standalone-page shop-page" data-price-cents="1299">
+        <div class="shop-view" data-shop-view="product">
+            <h1 class="shop-heading" tabindex="-1" data-reveal>Products</h1>
+            <section class="product-offer" aria-labelledby="product-title" data-reveal>
+                <figure class="product-art">
+                    <img src="images/two-faced-cover.svg" width="960" height="720" decoding="async"
+                        alt="White Two Faced mask logo on a black background.">
+                </figure>
+                <div class="product-summary">
+                    <h2 id="product-title">Two Faced</h2>
+                    <p>A first-person horror game set in Vienna. Play as Dylan and decide what to believe as you look through notes and listen to old recordings.</p>
+                    <dl class="product-details">
+                        <dt>Format</dt>
+                        <dd>Digital download</dd>
+                        <dt>Planned playtime</dt>
+                        <dd>7–9 hours</dd>
+                    </dl>
+                    <div class="product-buy">
+                        <strong class="shop-price" data-price>€12.99</strong>
+                        <button class="shop-button shop-button-primary" type="button" id="add-to-basket">Add to basket</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="shop-view" id="basket" data-shop-view="basket" hidden>
+            <h1 class="shop-heading" tabindex="-1">Basket</h1>
+            <div class="basket-content" id="basket-content">
+                <div class="basket-item">
+                    <div>
+                        <h2>Two Faced</h2>
+                        <p>Digital download · 1 copy</p>
+                    </div>
+                    <div class="basket-item-actions">
+                        <strong data-price>€12.99</strong>
+                        <button class="shop-text-button" type="button" id="remove-from-basket">Remove</button>
+                    </div>
+                </div>
+                <dl class="shop-total">
+                    <dt>Total</dt>
+                    <dd data-price>€12.99</dd>
+                </dl>
+                <div class="shop-actions">
+                    <a class="shop-button shop-button-primary" href="#checkout">Go to checkout</a>
+                    <a class="shop-text-button" href="#products">Continue shopping</a>
+                </div>
+            </div>
+            <div class="basket-empty" id="basket-empty" hidden>
+                <p id="basket-empty-message" tabindex="-1">Your basket is empty.</p>
+                <a class="shop-button" href="#products">View Two Faced</a>
+            </div>
+        </div>
+
+        <div class="shop-view" id="checkout" data-shop-view="checkout" hidden>
+            <h1 class="shop-heading" tabindex="-1">Checkout</h1>
+            <div class="checkout-layout">
+                <form class="checkout-form" id="checkout-form">
+                    <h2>Contact</h2>
+                    <label for="checkout-email">Email address</label>
+                    <input type="email" id="checkout-email" value="player@example.com" autocomplete="off" required>
+                    <h2>Payment method</h2>
+                    <p>Example card ···· 4242</p>
+                </form>
+                <section class="checkout-summary" aria-labelledby="checkout-summary-title">
+                    <h2 id="checkout-summary-title">Order summary</h2>
+                    <dl class="shop-summary-lines">
+                        <dt>Two Faced · Digital download</dt>
+                        <dd data-price>€12.99</dd>
+                    </dl>
+                    <dl class="shop-total">
+                        <dt>Total</dt>
+                        <dd data-price>€12.99</dd>
+                    </dl>
+                </section>
+                <div class="shop-actions checkout-actions">
+                    <button class="shop-button shop-button-primary" type="submit" form="checkout-form">Place order</button>
+                    <a class="shop-text-button" href="#basket">Back to basket</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="shop-view" id="order" data-shop-view="order" hidden>
+            <h1 class="shop-heading" tabindex="-1">Order complete</h1>
+            <div class="order-summary">
+                <p>Order reference <strong id="order-reference"></strong></p>
+                <dl class="shop-summary-lines">
+                    <dt>Two Faced · Digital download</dt>
+                    <dd id="order-total">€12.99</dd>
+                </dl>
+                <div class="shop-actions">
+                    <a class="shop-button" href="#products">Continue shopping</a>
+                </div>
+            </div>
+        </div>
     </main>
 </body>
 </html>

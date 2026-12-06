@@ -5,10 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Two Faced | Absurd Studio</title>
     <link rel="stylesheet" href="style.css">
+    <script src="studio-fluid.js" defer></script>
+    <script src="page-motion.js" defer></script>
+    <script src="cookie-consent.js" defer></script>
+    <script src="tapes.js" defer></script>
 </head>
 <body id="top">
     <header class="site-header">
-        <a class="studio-name" href="#top">Absurd Studio</a>
+        <a class="studio-name" href="#top">
+            <img src="images/absurd-studio-logo.svg" width="768" height="154" alt="Absurd Studio">
+            <img class="studio-name-fill" src="images/absurd-studio-logo-fill.svg" width="768" height="154" alt="" aria-hidden="true">
+        </a>
 
         <nav class="site-nav" aria-label="Main navigation">
             <ul>
@@ -18,29 +25,83 @@
                 <li><a href="#story"><span>Story</span></a></li>
                 <li><a href="#characters"><span>Characters</span></a></li>
                 <li><a href="#locations"><span>Locations</span></a></li>
+                <li><a href="#tapes"><span>VHS Chapters</span></a></li>
                 <li><a href="products.html"><span>Products</span></a></li>
+                <li><a href="products.html#basket"><span>Basket</span></a></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <section class="game-intro" aria-labelledby="game-title">
-            <h1 id="game-title">Two Faced</h1>
-            <p>A first-person horror game set in Vienna.</p>
-        </section>
+        <div class="game-hero">
+            <section class="game-intro" aria-labelledby="game-title" data-reveal>
+                <h1 id="game-title"><img class="game-logo" src="images/two-faced-logo.svg" width="590" height="380" alt="Two Faced"></h1>
+                <p>A first-person horror game set in Vienna.</p>
+            </section>
 
-        <div class="game-sections">
-            <section id="story" aria-labelledby="story-title" tabindex="-1">
-                <h2 id="story-title">Story</h2>
-                <p>You find notes and listen to recordings that are hard to make out. You have to work out what to believe and decide when Dylan should tell the truth or put on an act.</p>
-            </section>
-            <section id="characters" aria-labelledby="characters-title" tabindex="-1">
-                <h2 id="characters-title">Characters</h2>
-                <p><strong>Dylan, 20.</strong> You play as him and hear what he’s thinking as he tries to figure out what’s going on.</p>
-            </section>
-            <section id="locations" aria-labelledby="locations-title" tabindex="-1">
-                <h2 id="locations-title">Locations</h2>
-                <p>The game takes place in Vienna, Austria. Some scenes take you through empty hallways, a playground and a subway tunnel.</p>
+            <figure class="game-art" data-reveal>
+                <img src="images/dylan-mirror.png" width="1448" height="1086" decoding="async"
+                    alt="Dylan looks down at a cassette recorder. The face in his reflection is pixelated.">
+                <figcaption lang="de">Bild erstellt mit KI-Unterstützung.</figcaption>
+            </figure>
+        </div>
+
+        <div class="game-overview">
+            <div class="game-sections">
+                <section id="story" aria-labelledby="story-title" tabindex="-1" data-reveal>
+                    <h2 id="story-title">Story</h2>
+                    <p>You find notes and listen to recordings that are hard to make out. You have to work out what to believe and decide when Dylan should tell the truth or put on an act.</p>
+                </section>
+                <section id="characters" aria-labelledby="characters-title" tabindex="-1" data-reveal>
+                    <h2 id="characters-title">Characters</h2>
+                    <p><strong>Dylan, 20.</strong> You play as him and hear what he’s thinking as he tries to figure out what’s going on.</p>
+                </section>
+                <section id="locations" aria-labelledby="locations-title" tabindex="-1" data-reveal>
+                    <h2 id="locations-title">Locations</h2>
+                    <p>The game takes place in Vienna, Austria. Some scenes take you through empty hallways, a playground and a subway tunnel.</p>
+                </section>
+            </div>
+
+            <section class="tape-archive" id="tapes" aria-labelledby="tapes-title" tabindex="-1">
+                <h2 id="tapes-title" data-reveal>VHS Chapters</h2>
+                <p id="tape-instructions" data-reveal>Turn the dial clockwise to reveal the words. Keep turning for the next tape.</p>
+
+                <div class="vhs-recorder" data-reveal>
+                    <div class="vhs-front">
+                        <div class="vhs-loader">
+                            <div class="vhs-slot" aria-hidden="true">
+                                <span class="vhs-label">Last Train</span>
+                            </div>
+                            <div class="vhs-controls">
+                                <span class="vhs-counter" aria-hidden="true">01 / 10</span>
+                                <div class="vhs-step-buttons" role="group" aria-label="Browse tapes">
+                                    <button type="button" data-step="-1" aria-label="Previous tape" aria-disabled="true">Prev</button>
+                                    <button type="button" data-step="1" aria-label="Next tape">Next</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="vhs-jog">
+                            <div class="vhs-dial-ticks" aria-hidden="true">
+                                <span></span><span></span><span></span><span></span>
+                                <span></span><span></span><span></span><span></span>
+                            </div>
+                            <div class="vhs-dial" role="slider" tabindex="0" aria-label="VHS playback dial"
+                                aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+                                aria-valuetext="Tape 1 of 10: Last Train. 0 of 24 words." aria-describedby="tape-instructions">
+                                <span class="vhs-dial-grip" aria-hidden="true"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vhs-reading">
+                        <div class="vhs-chapter">
+                            <h3>Last Train</h3>
+                            <p class="vhs-words"></p>
+                        </div>
+                    </div>
+                    <p class="vhs-announcement" role="status"></p>
+                </div>
             </section>
         </div>
     </main>
