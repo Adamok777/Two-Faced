@@ -4,11 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Produkte | Two Faced</title>
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=7">
     <script src="studio-fluid.js?v=3" defer></script>
     <script src="page-motion.js?v=3" defer></script>
     <script src="cookie-consent.js?v=4" defer></script>
-    <script src="shop.js?v=3" defer></script>
+    <script src="shop.js?v=6" defer></script>
 </head>
 <body id="top">
     <header class="site-header">
@@ -28,6 +28,7 @@
                 <li><a href="index.html#tapes"><span>VHS-Kapitel</span></a></li>
                 <li><a href="products.html" aria-current="page"><span>Produkte</span></a></li>
                 <li><a href="#basket"><span>Warenkorb</span></a></li>
+                <li><a href="kontakt.html"><span>Kontakt</span></a></li>
             </ul>
         </nav>
     </header>
@@ -76,6 +77,51 @@
                     </ul>
                 </section>
 
+                <section class="page-entry info-section" id="systemanforderungen" aria-labelledby="specs-title" data-reveal>
+                    <h2 id="specs-title">Systemanforderungen (PC)</h2>
+                    <p>Damit <cite>Two Faced</cite> flüssig läuft, braucht dein PC keine High-End-Hardware. Eine SSD und Kopfhörer sind wegen der vielen leisen Geräusche im Spiel aber sehr empfehlenswert.</p>
+                    <div class="specs-grid">
+                        <div class="specs-column">
+                            <h3>Mindestanforderungen</h3>
+                            <dl class="product-details">
+                                <dt>Betriebssystem</dt>
+                                <dd>Windows 10 (64-Bit)</dd>
+                                <dt>Prozessor</dt>
+                                <dd>Intel Core i5-8400 / AMD Ryzen 5 2600</dd>
+                                <dt>Arbeitsspeicher</dt>
+                                <dd>8 GB RAM</dd>
+                                <dt>Grafikkarte</dt>
+                                <dd>NVIDIA GTX 1060 (6 GB) / AMD RX 580</dd>
+                                <dt>DirectX</dt>
+                                <dd>Version 11</dd>
+                                <dt>Speicherplatz</dt>
+                                <dd>12 GB frei (SSD empfohlen)</dd>
+                                <dt>Audio</dt>
+                                <dd>Standard-Audioausgang</dd>
+                            </dl>
+                        </div>
+                        <div class="specs-column">
+                            <h3>Empfohlen</h3>
+                            <dl class="product-details">
+                                <dt>Betriebssystem</dt>
+                                <dd>Windows 10 / 11 (64-Bit)</dd>
+                                <dt>Prozessor</dt>
+                                <dd>Intel Core i5-11400 / AMD Ryzen 5 5600</dd>
+                                <dt>Arbeitsspeicher</dt>
+                                <dd>16 GB RAM</dd>
+                                <dt>Grafikkarte</dt>
+                                <dd>NVIDIA RTX 2060 / AMD RX 6600</dd>
+                                <dt>DirectX</dt>
+                                <dd>Version 12</dd>
+                                <dt>Speicherplatz</dt>
+                                <dd>12 GB frei auf SSD</dd>
+                                <dt>Audio</dt>
+                                <dd>Stereo- oder Raumklang-Kopfhörer</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </section>
+
                 <section class="page-entry info-section" id="zielgruppe" aria-labelledby="zielgruppe-title" data-reveal>
                     <h2 id="zielgruppe-title">Zielgruppe</h2>
                     <p>Das Spiel ist für junge Erwachsene und Erwachsene ab ca. 16 bzw. 18 Jahren gedacht, die gerne Indie-Horrorspiele und ruhigere Story-Games am PC zocken. Wenn du mehr Lust auf Spannung, Hinweise sammeln und eigene Entscheidungen hast als auf ständige Action, passt <cite>Two Faced</cite> gut zu dir.</p>
@@ -122,27 +168,148 @@
             <h1 class="shop-heading" tabindex="-1">Kasse</h1>
             <div class="checkout-layout">
                 <form class="checkout-form" id="checkout-form" novalidate>
-                    <h2>Kontakt</h2>
-                    <label for="checkout-email">E-Mail-Adresse</label>
-                    <input type="email" id="checkout-email" value="spieler@example.com" autocomplete="email" aria-describedby="checkout-email-error" required>
-                    <p id="checkout-email-error" class="form-error" role="alert" hidden></p>
+                    <h2>Rechnungs- &amp; Lieferdaten</h2>
+                    <div class="form-field">
+                        <label for="checkout-name">Vor- und Nachname</label>
+                        <input type="text" id="checkout-name" name="name" value="Max Mustermann" autocomplete="name" aria-describedby="checkout-name-error" required>
+                        <p id="checkout-name-error" class="form-error" role="alert" hidden></p>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="checkout-email">E-Mail-Adresse (für Download &amp; Rechnung)</label>
+                        <input type="email" id="checkout-email" name="email" value="spieler@example.com" autocomplete="email" aria-describedby="checkout-email-error" required>
+                        <p id="checkout-email-error" class="form-error" role="alert" hidden></p>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="checkout-country">Land</label>
+                        <select id="checkout-country" name="country" autocomplete="country-name">
+                            <option value="Österreich" selected>Österreich</option>
+                            <option value="Deutschland">Deutschland</option>
+                            <option value="Schweiz">Schweiz</option>
+                            <option value="Anderes EU-Land">Anderes EU-Land</option>
+                        </select>
+                    </div>
+
                     <h2>Zahlungsart</h2>
-                    <p>Beispielkarte ···· 4242</p>
-                    <p>Mit deiner Bestellung stimmst du unseren <a href="lizenz.html">Lizenzbedingungen</a> zu. Infos zur Datenverarbeitung findest du in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+                    <p class="checkout-demo-note">Demo-Kasse: Es werden keine echten Zahlungen ausgelöst – bitte keine echten Bank- oder Kreditkartendaten eingeben.</p>
+
+                    <fieldset class="payment-methods">
+                        <legend class="visually-hidden">Zahlungsart auswählen</legend>
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method" value="card" checked>
+                            <span>
+                                <strong>Kredit- oder Debitkarte</strong>
+                                <small>Visa, Mastercard oder Maestro</small>
+                            </span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method" value="eps">
+                            <span>
+                                <strong>EPS-Überweisung</strong>
+                                <small>Direkt über dein österreichisches Online-Banking</small>
+                            </span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method" value="paypal">
+                            <span>
+                                <strong>PayPal</strong>
+                                <small>Schnelle Bezahlung mit deinem PayPal-Konto</small>
+                            </span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method" value="sepa">
+                            <span>
+                                <strong>SEPA-Lastschrift</strong>
+                                <small>Einmaliger Einzug per IBAN</small>
+                            </span>
+                        </label>
+                    </fieldset>
+
+                    <div class="payment-panel" data-payment-panel="card">
+                        <div class="form-field">
+                            <label for="card-holder">Karteninhaber</label>
+                            <input type="text" id="card-holder" value="Max Mustermann" autocomplete="cc-name" aria-describedby="card-holder-error">
+                            <p id="card-holder-error" class="form-error" role="alert" hidden></p>
+                        </div>
+                        <div class="form-field">
+                            <label for="card-number">Kartennummer (Testkarte)</label>
+                            <input type="text" id="card-number" value="4242 4242 4242 4242" inputmode="numeric" maxlength="19" autocomplete="off" aria-describedby="card-number-error">
+                            <p id="card-number-error" class="form-error" role="alert" hidden></p>
+                        </div>
+                        <div class="payment-row">
+                            <div class="form-field">
+                                <label for="card-expiry">Gültig bis (MM/JJ)</label>
+                                <input type="text" id="card-expiry" value="12/28" inputmode="numeric" maxlength="5" autocomplete="off" aria-describedby="card-expiry-error">
+                                <p id="card-expiry-error" class="form-error" role="alert" hidden></p>
+                            </div>
+                            <div class="form-field">
+                                <label for="card-cvc">Prüfziffer (CVC)</label>
+                                <input type="text" id="card-cvc" value="424" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="card-cvc-error">
+                                <p id="card-cvc-error" class="form-error" role="alert" hidden></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="payment-panel" data-payment-panel="eps" hidden>
+                        <div class="form-field">
+                            <label for="eps-bank">Österreichische Bank auswählen</label>
+                            <select id="eps-bank">
+                                <option value="Erste Bank / Sparkasse">Erste Bank / Sparkasse</option>
+                                <option value="Raiffeisen">Raiffeisen</option>
+                                <option value="Bank Austria">UniCredit Bank Austria</option>
+                                <option value="BAWAG">BAWAG</option>
+                                <option value="Volksbank">Volksbank</option>
+                                <option value="bank99">bank99</option>
+                            </select>
+                        </div>
+                        <p class="form-note">In der Live-Version wirst du zur Freigabe an dein Online-Banking weitergeleitet. Hier wird die Bestätigung direkt simuliert.</p>
+                    </div>
+
+                    <div class="payment-panel" data-payment-panel="paypal" hidden>
+                        <p class="form-note">Nach dem Klick auf „Zahlungspflichtig bestellen“ wird die PayPal-Bestätigung im Rahmen der Demo direkt simuliert und deine Bestellnummer erzeugt.</p>
+                    </div>
+
+                    <div class="payment-panel" data-payment-panel="sepa" hidden>
+                        <div class="form-field">
+                            <label for="sepa-iban">IBAN (Test-IBAN)</label>
+                            <input type="text" id="sepa-iban" value="AT61 1904 3002 3457 3201" maxlength="34" autocomplete="off" aria-describedby="sepa-iban-error">
+                            <p id="sepa-iban-error" class="form-error" role="alert" hidden></p>
+                        </div>
+                        <p class="form-note">Einmaliger SEPA-Lastschrifteinzug über € 12,99 (in dieser Demo rein simuliert).</p>
+                    </div>
+
+                    <div class="checkout-consent">
+                        <label class="cookie-option checkout-terms-label">
+                            <input type="checkbox" id="checkout-terms" aria-describedby="checkout-terms-error">
+                            <span>
+                                <strong>Zustimmung vor dem Kauf</strong>
+                                <small>Ich stimme den <a href="lizenz.html">Lizenzbedingungen</a> zu, habe die <a href="datenschutz.html">Datenschutzerklärung</a> zur Kenntnis genommen und bin mit der sofortigen Bereitstellung des digitalen Downloads einverstanden.</small>
+                            </span>
+                        </label>
+                        <p id="checkout-terms-error" class="form-error" role="alert" hidden></p>
+                    </div>
                 </form>
+
                 <section class="checkout-summary" aria-labelledby="checkout-summary-title">
                     <h2 id="checkout-summary-title">Bestellübersicht</h2>
                     <dl class="shop-summary-lines">
                         <dt>Two Faced · Digitaler Download</dt>
                         <dd data-price>€ 12,99</dd>
                     </dl>
+                    <dl class="shop-summary-lines">
+                        <dt>Versand (Download-Link)</dt>
+                        <dd>€ 0,00</dd>
+                    </dl>
                     <dl class="shop-total">
-                        <dt>Gesamt</dt>
+                        <dt>Gesamtbetrag</dt>
                         <dd data-price>€ 12,99</dd>
                     </dl>
+                    <p class="checkout-tax-note">Endpreis gemäß § 6 Abs. 1 Z 27 UStG (umsatzsteuerbefreit als Kleinunternehmer). Keine laufenden Gebühren.</p>
                 </section>
+
                 <div class="shop-actions checkout-actions">
-                    <button class="shop-button shop-button-primary" type="submit" form="checkout-form">Jetzt bestellen</button>
+                    <button class="shop-button shop-button-primary" type="submit" form="checkout-form">Zahlungspflichtig bestellen</button>
                     <a class="shop-text-button" href="#basket">Zurück zum Warenkorb</a>
                 </div>
             </div>
@@ -151,14 +318,26 @@
         <div class="shop-view" id="order" data-shop-view="order" hidden>
             <h1 class="shop-heading" tabindex="-1">Bestellung abgeschlossen</h1>
             <div class="order-summary">
-                <p>Bestellnummer <strong id="order-reference"></strong></p>
-                <dl class="shop-summary-lines">
-                    <dt>Two Faced · Digitaler Download</dt>
-                    <dd id="order-total">€ 12,99</dd>
+                <p>Danke für deine Demo-Bestellung! Dein Download steht bereit.</p>
+                <dl class="product-details order-meta">
+                    <dt>Bestellnummer</dt>
+                    <dd><strong id="order-reference"></strong></dd>
+                    <dt>Käufer</dt>
+                    <dd id="order-buyer"></dd>
+                    <dt>Bestätigung an</dt>
+                    <dd id="order-email"></dd>
+                    <dt>Zahlungsart</dt>
+                    <dd id="order-payment"></dd>
+                    <dt>Produkt</dt>
+                    <dd>Two Faced · Digitaler Download (Windows)</dd>
+                    <dt>Gesamtbetrag</dt>
+                    <dd><strong id="order-total">€ 12,99</strong></dd>
                 </dl>
                 <div class="shop-actions">
+                    <button class="shop-button shop-button-primary" type="button" id="demo-download-button">Windows-Installer herunterladen (Demo)</button>
                     <a class="shop-button" href="#products">Weiter umschauen</a>
                 </div>
+                <p id="demo-download-status" class="form-note" role="status" hidden></p>
             </div>
         </div>
     </main>
