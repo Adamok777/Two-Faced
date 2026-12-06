@@ -65,20 +65,36 @@ body {
     list-style: none;
 }
 
-.site-nav :is(a, span) {
+.site-nav li > :is(a, .nav-placeholder) {
     display: block;
     padding-block: 0.45rem;
     white-space: nowrap;
 }
 
-.site-nav a:is(:hover, [aria-current="location"]) {
-    text-decoration: underline;
-    text-decoration-color: var(--crimson-highlight);
-    text-underline-offset: 0.3em;
+.site-nav a[aria-current="location"] {
+    color: var(--crimson-highlight);
 }
 
-.site-nav [aria-disabled="true"] {
-    opacity: 0.75;
+.site-nav li > :is(a, .nav-placeholder) span {
+    position: relative;
+    display: inline-block;
+}
+
+.site-nav li > :is(a, .nav-placeholder) span::after {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: -0.15em;
+    height: 2px;
+    background: var(--crimson-highlight);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 280ms ease;
+}
+
+.site-nav li > :is(a, .nav-placeholder):is(:hover, :focus-visible) span::after {
+    transform: scaleX(1);
+    transform-origin: left center;
 }
 
 .studio-name:hover {
