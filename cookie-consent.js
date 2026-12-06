@@ -27,7 +27,7 @@
 
     const footer = document.createElement("footer");
     footer.className = "site-footer";
-    footer.innerHTML = '<button class="shop-text-button" type="button" aria-controls="cookie-notice" aria-expanded="false">Cookie settings</button>';
+    footer.innerHTML = '<button class="shop-text-button" type="button" aria-controls="cookie-notice" aria-expanded="false">Cookie-Einstellungen</button>';
     const settings = footer.querySelector("button");
 
     const notice = document.createElement("aside");
@@ -36,12 +36,12 @@
     notice.setAttribute("aria-labelledby", "cookie-notice-title");
     notice.innerHTML = `
         <div>
-            <h2 id="cookie-notice-title">Cookie settings</h2>
-            <p>Browser storage keeps your basket working. If you allow optional storage, this site can also remember your spot in the VHS chapters.</p>
+            <h2 id="cookie-notice-title">Cookie-Einstellungen</h2>
+            <p>Der Browser-Speicher sorgt dafür, dass dein Warenkorb funktioniert. Wenn du optionalen Speicher erlaubst, merkt sich die Seite auch, bei welchem VHS-Kapitel du zuletzt warst.</p>
         </div>
         <div class="cookie-actions">
-            <button type="button" class="shop-button" data-cookie-choice="necessary">Only necessary</button>
-            <button type="button" class="shop-button" data-cookie-choice="optional">Allow optional</button>
+            <button type="button" class="shop-button" data-cookie-choice="necessary">Nur notwendige</button>
+            <button type="button" class="shop-button" data-cookie-choice="optional">Optionale erlauben</button>
         </div>
     `;
 

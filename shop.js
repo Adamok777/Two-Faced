@@ -10,7 +10,7 @@
     const receiptTotal = document.querySelector("#order-total");
     const price = Number(shop.dataset.priceCents);
     const storageKey = "two-faced-shop-session";
-    const euros = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" });
+    const euros = new Intl.NumberFormat("de-AT", { style: "currency", currency: "EUR" });
 
     function loadState() {
         try {

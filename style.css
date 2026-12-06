@@ -242,11 +242,57 @@ main section {
     font-size: clamp(1.65rem, 3vw, 2.4rem);
 }
 
+.info-section {
+    max-width: 56rem;
+    margin-block-start: 2.5rem;
+    padding-block-start: 2rem;
+    border-block-start: 1px solid var(--section-rule);
+}
+
+.product-info-sections {
+    margin-block-start: 3rem;
+}
+
+.feature-list {
+    display: grid;
+    gap: 0.8rem;
+    max-width: 58ch;
+    margin: 1rem 0 0;
+    padding-inline-start: 1.25rem;
+    color: var(--muted-ivory);
+    font-size: var(--body-size);
+    line-height: 1.6;
+}
+
+.feature-list strong {
+    color: var(--warm-ivory);
+}
+
+.standalone-page a:not(.shop-button):not(.shop-text-button) {
+    color: var(--warm-ivory);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.standalone-page a:not(.shop-button):not(.shop-text-button):hover {
+    color: var(--crimson-highlight);
+}
+
+.standalone-page a:not(.shop-button):not(.shop-text-button):focus-visible {
+    outline: 2px solid var(--warm-ivory);
+    outline-offset: 2px;
+}
+
 .product-details {
     display: grid;
     grid-template-columns: max-content 1fr;
     gap: 0.6rem 1.25rem;
     margin-block: 1.5rem 0;
+}
+
+.product-details dt {
+    color: var(--warm-ivory);
+    font-weight: 600;
 }
 
 .product-details dd {
@@ -625,6 +671,15 @@ main section {
 @media (max-width: 36rem) {
     .game-sections section {
         grid-template-columns: 1fr;
+    }
+
+    .product-details {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+    }
+
+    .product-details dt:not(:first-child) {
+        margin-block-start: 0.65rem;
     }
 }
 

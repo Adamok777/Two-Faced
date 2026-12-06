@@ -9,16 +9,16 @@
     const previous = archive.querySelector('[data-step="-1"]');
     const next = archive.querySelector('[data-step="1"]');
     const chapters = [
-        ["Last Train", "You hear a train coming down a tunnel under Vienna. You can’t see its lights yet, but you have to get off the tracks."],
-        ["Dylan", "You play as Dylan. He’s 20, and you hear what he’s thinking as you explore. What he thinks happened doesn’t always match what you find."],
-        ["Playback", "Some recordings are hard to make out. The notes you find can help you understand what you just heard, or make you doubt it."],
-        ["The Playground", "You pass a playground in Vienna. One swing is moving even though nobody is sitting on it."],
-        ["Two Knocks", "Dylan knocks on a closed door. Someone knocks back. The next time you hear it, you might want to listen before touching the handle."],
-        ["Hallway Lights", "The lights switch on one by one, starting at the far end of the hall. You can see a little more with each click."],
-        ["Footsteps", "You hear footsteps behind you. Around the next corner, they go quiet. You have to decide whether to stop or keep moving."],
-        ["The Coin", "When Dylan can’t decide what to do, he sometimes flips a coin. It’s a quick way to make a choice when there’s no time to think."],
-        ["Found Footage", "Dylan finds a camera with a recording on it. It gives you a second look at a place you thought was empty."],
-        ["The Other Face", "Dylan gets to choose what he shows other people. You decide when he tells the truth and when he puts on an act."],
+        ["Letzter Zug", "Du hörst einen Zug durch einen Tunnel unter Wien kommen. Die Lichter siehst du noch nicht, aber du musst von den Gleisen runter."],
+        ["Dylan", "Du spielst als Dylan. Er ist 20 und du hörst beim Erkunden immer seine Gedanken. Was er glaubt, passt aber nicht immer zu dem, was du findest."],
+        ["Wiedergabe", "Manche Aufnahmen sind schwer zu verstehen. Die Notizen unterwegs helfen dir, das Gehörte einzuordnen, oder bringen dich erst recht zum Zweifeln."],
+        ["Der Spielplatz", "Du gehst an einem Spielplatz in Wien vorbei. Eine Schaukel bewegt sich, obwohl niemand drauf sitzt."],
+        ["Zweimal Klopfen", "Dylan klopft an eine geschlossene Tür und jemand klopft zurück. Beim nächsten Mal solltest du lieber erst hinhören, bevor du die Klinke anfasst."],
+        ["Ganglicht", "Die Lichter gehen der Reihe nach an, ganz hinten im Gang zuerst. Mit jedem Klick erkennst du ein kleines Stück mehr."],
+        ["Schritte", "Du hörst Schritte hinter dir. Um die nächste Ecke wird es plötzlich still. Jetzt musst du entscheiden, ob du stehen bleibst oder weitergehst."],
+        ["Die Münze", "Wenn Dylan nicht weiterweiß, wirft er manchmal einfach eine Münze. Ein schneller Weg für eine Entscheidung, wenn keine Zeit zum Nachdenken bleibt."],
+        ["Gefundene Aufnahme", "Dylan findet eine Kamera mit einer alten Aufnahme drauf. Dadurch siehst du einen Ort noch einmal anders, den du eigentlich für leer gehalten hast."],
+        ["Das andere Gesicht", "Dylan kann selbst aussuchen, was er anderen Leuten zeigt. Du entscheidest, wann er die Wahrheit sagt und wann er eine Rolle spielt."],
     ].map(([title, text]) => ({ title, text, tokens: text.split(" ") }));
 
     // Leave room to read the last line before the next tape loads.
@@ -77,8 +77,8 @@
         const count = Math.floor(chapter.tokens.length * progress);
         revealWords(chapter, count);
         dial.setAttribute("aria-valuenow", Math.round(angle / lastAngle * 100));
-        dial.setAttribute("aria-valuetext", "Tape " + (index + 1) + " of " + chapters.length + ": "
-            + chapter.title + ". " + count + " of " + chapter.tokens.length + " words.");
+        dial.setAttribute("aria-valuetext", "Kassette " + (index + 1) + " von " + chapters.length + ": "
+            + chapter.title + ". " + count + " von " + chapter.tokens.length + " Wörtern.");
     }
 
     function pointerAngle(event, center) {
