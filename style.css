@@ -1,0 +1,105 @@
+@font-face {
+    font-family: "IBM Plex Mono";
+    src: url("fonts/IBMPlexMono-Regular.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+:root {
+    --obsidian: #100d10;
+    --warm-ivory: #f2e8da;
+    --deep-crimson: #b51f3f;
+    --crimson-highlight: color-mix(in srgb, var(--deep-crimson) 70%, var(--warm-ivory));
+    --header-height: 5.25rem;
+    --page-gutter: clamp(1rem, 4vw, 4.5rem);
+
+    color-scheme: dark;
+    background: var(--obsidian);
+    color: var(--warm-ivory);
+    font-family: system-ui, sans-serif;
+}
+
+body {
+    min-width: 0;
+    margin: 0;
+}
+
+.site-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 1.25rem;
+    min-height: var(--header-height);
+    padding: 0.75rem var(--page-gutter);
+    box-sizing: border-box;
+}
+
+.site-header a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.studio-name {
+    justify-self: start;
+    font-size: clamp(1.05rem, 2.4vw, 1.55rem);
+    font-weight: 750;
+    letter-spacing: -0.035em;
+}
+
+.site-nav {
+    font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+}
+
+.site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    column-gap: clamp(0.65rem, 1.3vw, 1.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-nav :is(a, span) {
+    display: block;
+    padding-block: 0.45rem;
+    white-space: nowrap;
+}
+
+.site-nav a:is(:hover, [aria-current="location"]) {
+    text-decoration: underline;
+    text-decoration-color: var(--crimson-highlight);
+    text-underline-offset: 0.3em;
+}
+
+.site-nav [aria-disabled="true"] {
+    opacity: 0.75;
+}
+
+.studio-name:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.45em;
+}
+
+.site-header a:focus-visible {
+    outline: 2px solid var(--warm-ivory);
+    outline-offset: 2px;
+}
+
+@media (max-width: 56rem) {
+    .site-header {
+        --header-height: 8.5rem;
+        grid-template-columns: 1fr;
+        align-content: start;
+        gap: 0.4rem;
+    }
+
+    .site-nav {
+        font-size: 0.75rem;
+    }
+}
