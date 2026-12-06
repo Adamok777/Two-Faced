@@ -10,8 +10,10 @@
     <script src="cookie-consent.js" defer></script>
 </head>
 <body id="top">
+    <a class="skip-link" href="#main-content">Zum Hauptinhalt springen</a>
+
     <header class="site-header">
-        <a class="studio-name" href="index.html#top">
+        <a class="studio-name" href="index.html#top" aria-label="Absurd Studio – Startseite">
             <img src="images/absurd-studio-logo.svg" width="768" height="154" alt="Absurd Studio">
             <img class="studio-name-fill" src="images/absurd-studio-logo-fill.svg" width="768" height="154" alt="" aria-hidden="true">
         </a>
@@ -31,7 +33,7 @@
         </nav>
     </header>
 
-    <main class="standalone-page">
+    <main id="main-content" tabindex="-1" class="standalone-page">
         <h1 data-reveal>Über uns</h1>
         <p data-reveal>Ich entwickle <cite>Two Faced</cite> alleine unter dem Namen Absurd Studio. Es ist ein Psychological-Horror-Spiel für den PC, das in Wien spielt.</p>
         <p data-reveal>Auf den Namen bin ich gekommen, weil man im Spiel selbst entscheidet, ob Dylan anderen sagt, was er wirklich denkt, oder ob er einfach so tut, als wäre er jemand anderes.</p>
@@ -65,5 +67,13 @@
             <p>Das erste Produkt von Absurd Studio ist <cite>Two Faced</cite> als digitaler Download für Windows-PCs. Es richtet sich an Spielerinnen und Spieler ab ca. 16 bzw. 18 Jahren, die gerne storylastige Indie-Horrorspiele mit Rätseln und Entscheidungen spielen. Alle genauen Funktionen und Infos zum Kauf findest du auf der <a href="products.html">Produktseite</a>.</p>
         </section>
     </main>
+
+    <footer class="site-footer">
+        <nav class="footer-nav" aria-label="Fußnavigation">
+            <ul>
+                <li><a href="barrierefreiheit.html">Barrierefreiheitserklärung</a></li>
+            </ul>
+        </nav>
+    </footer>
 </body>
 </html>

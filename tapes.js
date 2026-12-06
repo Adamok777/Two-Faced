@@ -7,6 +7,7 @@
     const words = archive.querySelector(".vhs-words");
     const announcement = archive.querySelector(".vhs-announcement");
     const previous = archive.querySelector('[data-step="-1"]');
+    const revealTape = archive.querySelector("[data-reveal-tape]");
     const next = archive.querySelector('[data-step="1"]');
     const chapters = [
         ["Letzter Zug", "Du hörst einen Zug durch einen Tunnel unter Wien kommen. Die Lichter siehst du noch nicht, aber du musst von den Gleisen runter."],
@@ -76,6 +77,9 @@
         const progress = Math.min(1, (angle - index * degreesPerTape) / degreesToRead);
         const count = Math.floor(chapter.tokens.length * progress);
         revealWords(chapter, count);
+        if (revealTape) {
+            revealTape.setAttribute("aria-disabled", String(count === chapter.tokens.length));
+        }
         dial.setAttribute("aria-valuenow", Math.round(angle / lastAngle * 100));
         dial.setAttribute("aria-valuetext", "Kassette " + (index + 1) + " von " + chapters.length + ": "
             + chapter.title + ". " + count + " von " + chapter.tokens.length + " Wörtern.");
@@ -152,6 +156,8 @@
             ArrowDown: angle - 12,
             ArrowRight: angle + 12,
             ArrowUp: angle + 12,
+            PageDown: Math.max(0, (activeIndex - 1) * degreesPerTape),
+            PageUp: Math.min(lastAngle, (activeIndex + 1) * degreesPerTape),
             Home: 0,
             End: lastAngle,
         };
@@ -168,6 +174,12 @@
             rememberPosition();
         }
     });
+    if (revealTape) {
+        revealTape.addEventListener("click", () => {
+            setAngle(activeIndex * degreesPerTape + degreesToRead);
+            rememberPosition();
+        });
+    }
     next.addEventListener("click", () => {
         if (activeIndex < lastIndex) {
             setAngle((activeIndex + 1) * degreesPerTape);

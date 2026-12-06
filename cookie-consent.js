@@ -25,10 +25,19 @@
     let preference = read(consentKey);
     let openedFromSettings = false;
 
-    const footer = document.createElement("footer");
-    footer.className = "site-footer";
-    footer.innerHTML = '<button class="shop-text-button" type="button" aria-controls="cookie-notice" aria-expanded="false">Cookie-Einstellungen</button>';
-    const settings = footer.querySelector("button");
+    let footer = document.querySelector(".site-footer");
+    const footerExisted = Boolean(footer);
+    if (!footer) {
+        footer = document.createElement("footer");
+        footer.className = "site-footer";
+    }
+    const settings = document.createElement("button");
+    settings.className = "shop-text-button";
+    settings.type = "button";
+    settings.setAttribute("aria-controls", "cookie-notice");
+    settings.setAttribute("aria-expanded", "false");
+    settings.textContent = "Cookie-Einstellungen";
+    footer.append(settings);
 
     const notice = document.createElement("aside");
     notice.id = "cookie-notice";
@@ -54,7 +63,10 @@
 
     notice.hidden = preference === "necessary" || preference === "optional";
     syncNotice();
-    document.body.append(footer, notice);
+    if (!footerExisted) {
+        document.body.append(footer);
+    }
+    document.body.append(notice);
 
     window.twoFacedPreferences = {
         loadTapePosition() {
@@ -90,6 +102,15 @@
         document.dispatchEvent(new Event("two-faced-preference-change"));
         if (openedFromSettings) {
             openedFromSettings = false;
+            settings.focus({ preventScroll: true });
+        }
+    });
+
+    notice.addEventListener("keydown", event => {
+        if (event.key === "Escape" && openedFromSettings) {
+            openedFromSettings = false;
+            notice.hidden = true;
+            syncNotice();
             settings.focus({ preventScroll: true });
         }
     });

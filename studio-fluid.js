@@ -1,6 +1,10 @@
 {
     const studioName = document.querySelector(".studio-name");
-    const fill = studioName.querySelector(".studio-name-fill");
+    const fill = studioName?.querySelector(".studio-name-fill");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!studioName || !fill || reducedMotion.matches) {
+        return;
+    }
     const sampleCount = 25;
     const surface = new Float32Array(sampleCount);
     const velocity = new Float32Array(sampleCount);
