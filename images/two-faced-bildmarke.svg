@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360"
+     role="img" aria-labelledby="two-faced-bildmarke-title two-faced-bildmarke-desc">
+  <title id="two-faced-bildmarke-title">Two Faced Bildmarke</title>
+  <desc id="two-faced-bildmarke-desc">Weiße, in der Mitte gezackt geteilte Maske ohne Text auf dunklem Hintergrund.</desc>
+  <rect width="360" height="360" rx="18" fill="#100d10"/>
+  <g fill="#f2e8da" fill-rule="evenodd" transform="translate(54 66) scale(1.2)">
+    <path d="M98 17C62 3 26 9 2 31L0 64C0 113 33 155 94 180V143L85 131L94 118V105L88 96L98 80ZM20 53C40 47 61 51 77 66C67 80 46 84 32 75C25 70 21 62 20 53ZM53 119C64 112 78 111 88 115V124C77 121 65 124 53 119Z"/>
+    <path transform="translate(210 15) scale(-1 1)" d="M98 17C62 3 26 9 2 31L0 64C0 113 33 155 94 180V143L85 131L94 118V105L88 96L98 80ZM20 53C40 47 61 51 77 66C67 80 46 84 32 75C25 70 21 62 20 53ZM53 119C64 112 78 111 88 115V124C77 121 65 124 53 119Z"/>
+  </g>
+</svg>

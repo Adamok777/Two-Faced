@@ -4,14 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Barrierefreiheitserklärung | Two Faced</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="studio-fluid.js" defer></script>
-    <script src="page-motion.js" defer></script>
-    <script src="cookie-consent.js" defer></script>
+    <link rel="stylesheet" href="style.css?v=3">
+    <script src="studio-fluid.js?v=3" defer></script>
+    <script src="page-motion.js?v=3" defer></script>
+    <script src="cookie-consent.js?v=3" defer></script>
 </head>
 <body id="top">
-    <a class="skip-link" href="#main-content">Zum Hauptinhalt springen</a>
-
     <header class="site-header">
         <a class="studio-name" href="index.html#top" aria-label="Absurd Studio – Startseite">
             <img src="images/absurd-studio-logo.svg" width="768" height="154" alt="Absurd Studio">
@@ -43,17 +41,18 @@
             <p>Diese Website ist nach aktueller Prüfung <strong>vollständig vereinbar</strong> mit den Anforderungen der Konformitätsstufe AA der Web Content Accessibility Guidelines (WCAG) 2.2.</p>
             <ul class="feature-list">
                 <li><strong>Kontraste und Lesbarkeit:</strong> Alle Textkontraste liegen über 4,5:1 und alle Rahmen von interaktiven Bedienelementen (Buttons, Eingabefelder, Regler) über 3:1.</li>
-                <li><strong>Tastaturbedienung und Sprunglink:</strong> Jede Seite lässt sich komplett per Tastatur bedienen, bietet ganz oben einen Sprunglink direkt zum Hauptinhalt und zeigt deutliche Fokusrahmen.</li>
+                <li><strong>Tastaturbedienung und Fokus:</strong> Jede Seite lässt sich komplett per Tastatur bedienen, bietet eindeutige Bereiche (<code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>) zum schnellen Ansteuern und zeigt deutliche Fokusrahmen.</li>
                 <li><strong>Bedienung ohne Ziehbewegungen:</strong> Das VHS-Drehrad auf der Startseite lässt sich nicht nur drehen, sondern auch per Tastatur sowie über die Ein-Klick-Buttons „Zurück“, „Weiter“ und „Text anzeigen“ vollständig nutzen.</li>
                 <li><strong>Klickflächen und Zoom:</strong> Buttons, Links und Formularfelder haben ausreichend große Klickflächen (mindestens 24 × 24 CSS-Pixel, bei Formularen und Hauptbuttons mindestens 44 Pixel Höhe) und funktionieren auch bei Vergrößerung sowie auf kleinen Bildschirmen ohne horizontales Scrollen.</li>
                 <li><strong>Screenreader und Struktur:</strong> Klare HTML-Bereiche (<code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>), saubere Überschriften-Reihenfolge, beschreibende Alternativtexte für Bilder, <code>lang="de"</code>, eindeutige Formular-Fehlermeldungen und Statusmeldungen.</li>
+                <li><strong>Medien mit Untertiteln und Textalternativen:</strong> Das eingebettete Video verfügt über deutsche WebVTT-Untertitel und eine Videobeschreibung; Audioaufnahmen bieten eine ausklappbare Textbeschreibung (Transkript), und keines der Medien startet automatisch.</li>
                 <li><strong>Reduzierte Bewegung:</strong> Wenn im Betriebssystem „Bewegung reduzieren“ (<code>prefers-reduced-motion</code>) aktiv ist, werden Übergänge verkürzt und der Welleneffekt beim Studio-Logo deaktiviert.</li>
             </ul>
         </section>
 
         <section class="page-entry info-section" aria-labelledby="limitations-title" data-reveal>
             <h2 id="limitations-title">Hinweise und bekannte Grenzen</h2>
-            <p>Aktuell sind keine wesentlichen Barrieren auf der Website bekannt. Der Checkout-Ablauf ist derzeit als statische Demo umgesetzt. Sollten später externe Zahlungsdienste oder neue Medieninhalte wie Videos eingebunden werden, werden diese ebenfalls auf Barrierefreiheit (zum Beispiel Untertitel und Transkripte) geprüft.</p>
+            <p>Aktuell sind keine wesentlichen Barrieren auf der Website bekannt. Der Checkout-Ablauf ist derzeit als statische Demo umgesetzt. Sollten später externe Zahlungsdienste eingebunden werden, werden deren Formulare ebenfalls auf Barrierefreiheit geprüft.</p>
         </section>
 
         <section class="page-entry info-section" aria-labelledby="creation-title" data-reveal>
@@ -69,7 +68,7 @@
                 <dt>Verantwortlich</dt>
                 <dd>Absurd Studio (Einzelunternehmen), Wien, Österreich</dd>
                 <dt>E-Mail</dt>
-                <dd><a href="mailto:kontakt@absurd-studio.example">kontakt@absurd-studio.example</a></dd>
+                <dd><a href="mailto:kontakt@absurd-studio.at">kontakt@absurd-studio.at</a></dd>
             </dl>
         </section>
 
@@ -87,6 +86,7 @@
         <nav class="footer-nav" aria-label="Fußnavigation">
             <ul>
                 <li><a href="barrierefreiheit.html" aria-current="page">Barrierefreiheitserklärung</a></li>
+                <li><a href="urheberrecht.html">Urheberrecht</a></li>
             </ul>
         </nav>
     </footer>

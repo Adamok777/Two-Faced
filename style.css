@@ -1,9 +1,17 @@
+@view-transition {
+    navigation: auto;
+}
+
 @font-face {
     font-family: "IBM Plex Mono";
     src: url("fonts/IBMPlexMono-Regular.ttf") format("truetype");
     font-style: normal;
     font-weight: 400;
     font-display: swap;
+}
+
+@view-transition {
+    navigation: auto;
 }
 
 @font-face {
@@ -37,36 +45,28 @@
     background: var(--obsidian);
     color: var(--warm-ivory);
     font-family: system-ui, sans-serif;
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        scroll-behavior: auto;
+    }
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 body {
     min-width: 0;
     margin: 0;
-}
-
-.skip-link {
-    position: absolute;
-    z-index: 10;
-    inset-block-start: 0.75rem;
-    inset-inline-start: 0.75rem;
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    padding: 0.5rem 1rem;
-    border: 2px solid var(--warm-ivory);
-    border-radius: 0.15rem;
-    background: var(--obsidian);
-    color: var(--warm-ivory);
-    font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace;
-    font-size: 0.875rem;
-    text-decoration: none;
-    transform: translateY(-200%);
-}
-
-.skip-link:focus-visible {
-    outline: 2px solid var(--brand-fill);
-    outline-offset: 2px;
-    transform: translateY(0);
 }
 
 main:focus:not(:focus-visible) {
@@ -112,6 +112,10 @@ main:focus-visible {
     inset: 0;
     pointer-events: none;
     clip-path: var(--studio-surface, inset(100% 0 0));
+}
+
+.studio-name:not(.has-fluid) .studio-name-fill {
+    transition: clip-path 260ms ease;
 }
 
 .studio-name:not(.has-fluid):is(:hover, :focus-visible) .studio-name-fill {
@@ -253,7 +257,7 @@ main section {
 .game-sections p,
 .standalone-page p,
 .vhs-chapter p {
-    max-width: 54ch;
+    max-width: 74ch;
     margin: 1rem 0 0;
     color: var(--muted-ivory);
     font-size: var(--body-size);
@@ -261,10 +265,14 @@ main section {
 }
 
 .game-intro p {
+    max-width: 54ch;
     font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.3125rem);
 }
 
 .standalone-page {
+    box-sizing: border-box;
+    max-width: 76rem;
+    margin-inline: auto;
     padding: clamp(3.5rem, 10vh, 7rem) var(--page-gutter);
 }
 
@@ -281,7 +289,7 @@ main section {
 }
 
 .info-section {
-    max-width: 56rem;
+    max-width: 100%;
     margin-block-start: 2.5rem;
     padding-block-start: 2rem;
     border-block-start: 1px solid var(--section-rule);
@@ -294,7 +302,7 @@ main section {
 .feature-list {
     display: grid;
     gap: 0.8rem;
-    max-width: 58ch;
+    max-width: 74ch;
     margin: 1rem 0 0;
     padding-inline-start: 1.25rem;
     color: var(--muted-ivory);
@@ -316,6 +324,7 @@ main section {
     color: var(--warm-ivory);
     text-decoration: underline;
     text-underline-offset: 0.2em;
+    transition: color 180ms ease;
 }
 
 .standalone-page a:not(.shop-button):not(.shop-text-button):hover {
@@ -399,18 +408,19 @@ main section {
 }
 
 [data-reveal].is-revealed {
-    animation: page-fade-in 550ms ease-out both;
+    animation: page-reveal-in 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
     .studio-name,
     .site-nav ul,
     [data-reveal].is-revealed {
-        animation-duration: 280ms;
+        animation-name: page-fade-in;
+        animation-duration: 220ms;
     }
 
     .site-nav.is-side-nav ul {
-        animation: page-fade-in 280ms ease-out both;
+        animation: page-fade-in 220ms ease-out both;
     }
 }
 
@@ -421,6 +431,18 @@ main section {
 
     to {
         opacity: 1;
+    }
+}
+
+@keyframes page-reveal-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
@@ -557,6 +579,7 @@ main section {
     font: inherit;
     font-size: 0.875rem;
     cursor: pointer;
+    transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
 }
 
 .vhs-step-buttons button[aria-disabled="true"] {
@@ -854,6 +877,7 @@ main section {
     font-size: 0.9375rem;
     text-decoration: none;
     cursor: pointer;
+    transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
 }
 
 .shop-button:hover,
@@ -886,6 +910,7 @@ main section {
     text-decoration: underline;
     text-underline-offset: 0.2em;
     cursor: pointer;
+    transition: color 180ms ease;
 }
 
 .shop-text-button:hover {
@@ -1065,6 +1090,7 @@ main section {
     font-size: 0.9375rem;
     text-decoration: underline;
     text-underline-offset: 0.2em;
+    transition: color 180ms ease;
 }
 
 .footer-nav a:hover,
@@ -1077,22 +1103,249 @@ main section {
     outline-offset: 3px;
 }
 
+.media-showcase {
+    display: grid;
+    gap: 1.5rem;
+    margin-block-start: 1.75rem;
+}
+
+.media-card {
+    padding: 1.25rem;
+    border: 1px solid var(--section-rule);
+    border-radius: 0.25rem;
+    background: #171417;
+}
+
+.vhs-audio-preview {
+    margin-block-start: 1.5rem;
+}
+
+.media-card a {
+    color: var(--warm-ivory);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    transition: color 180ms ease;
+}
+
+.media-card a:hover {
+    color: var(--crimson-highlight);
+}
+
+.media-card a:focus-visible {
+    outline: 2px solid var(--warm-ivory);
+    outline-offset: 2px;
+}
+
+.media-card > p,
+.media-transcript p {
+    max-width: 74ch;
+    color: var(--muted-ivory);
+    font-size: var(--body-size);
+    line-height: 1.6;
+}
+
+.brand-grid {
+    display: grid;
+    gap: 1.5rem;
+    margin-block-start: 1.5rem;
+}
+
+.brand-card {
+    padding: 1.35rem 1.5rem;
+    border: 1px solid var(--section-rule);
+    border-radius: 0.25rem;
+    background: #171417;
+}
+
+.brand-card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+}
+
+.brand-card h3 {
+    margin: 0;
+    font-family: var(--heading-font);
+    font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.brand-type-tag {
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--control-border);
+    border-radius: 0.15rem;
+    color: var(--warm-ivory);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.8125rem;
+}
+
+.brand-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 1.15rem 0 0;
+    padding: 1.5rem;
+    border: 1px solid var(--section-rule);
+    border-radius: 0.2rem;
+    background: var(--obsidian);
+}
+
+.brand-preview img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.brand-preview-wordmark img {
+    width: min(100%, 24rem);
+}
+
+.brand-preview-icon img {
+    width: min(100%, 11.5rem);
+}
+
+.brand-preview-score {
+    display: grid;
+    gap: 1rem;
+    justify-items: stretch;
+}
+
+.brand-preview-score img {
+    width: 100%;
+    max-width: 44rem;
+    margin-inline: auto;
+}
+
+.brand-preview-score audio {
+    width: 100%;
+}
+
+.brand-card .product-details {
+    margin-block-start: 1.15rem;
+}
+
+.media-card h3 {
+    margin: 0;
+    font-family: var(--heading-font);
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.media-card > p {
+    margin-block-start: 0.6rem;
+}
+
+.media-figure {
+    margin: 1rem 0 0;
+}
+
+.media-figure img,
+.media-figure video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--section-rule);
+    border-radius: 0.15rem;
+    background: #090809;
+}
+
+.media-figure audio {
+    display: block;
+    width: 100%;
+    margin-block-start: 0.25rem;
+}
+
+.media-figure figcaption {
+    margin-block-start: 0.55rem;
+    color: var(--muted-ivory);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.media-transcript {
+    margin-block-start: 0.85rem;
+    border-block-start: 1px solid var(--section-rule);
+    padding-block-start: 0.65rem;
+}
+
+.media-transcript summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--warm-ivory);
+    font-size: 0.9375rem;
+    cursor: pointer;
+}
+
+.media-transcript summary:focus-visible {
+    outline: 2px solid var(--warm-ivory);
+    outline-offset: 3px;
+}
+
+.media-transcript p {
+    margin-block-start: 0.45rem;
+    font-size: 0.9375rem;
+}
+
+.credits-list {
+    display: grid;
+    gap: 1.25rem;
+    margin-block-start: 1.25rem;
+}
+
+.credit-item {
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--section-rule);
+    border-radius: 0.25rem;
+    background: #171417;
+}
+
+.credit-item h3 {
+    margin: 0;
+    font-family: var(--heading-font);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.credit-item .product-details {
+    margin-block-start: 0.85rem;
+}
+
 .cookie-notice {
     position: fixed;
     z-index: 3;
     inset-inline: 1rem;
     inset-block-end: 1rem;
-    display: flex;
-    max-width: 62rem;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.85rem 1.5rem;
+    display: grid;
+    gap: 1rem;
+    max-width: 58rem;
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
     box-sizing: border-box;
     margin-inline: auto;
-    padding: 1rem 1.15rem;
+    padding: 1.1rem 1.25rem;
     border: 1px solid var(--control-border);
+    border-radius: 0.2rem;
     background: #1f1b1e;
     animation: page-fade-in 220ms ease-out both;
+}
+
+.cookie-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+}
+
+.cookie-close[hidden],
+.cookie-options[hidden],
+.cookie-actions [hidden] {
+    display: none;
 }
 
 .cookie-notice h2 {
@@ -1101,23 +1354,82 @@ main section {
 }
 
 .cookie-notice p {
-    max-width: 48ch;
+    max-width: 58ch;
     margin: 0.45rem 0 0;
     color: var(--muted-ivory);
     font-size: 0.9375rem;
     line-height: 1.45;
 }
 
+.cookie-fieldset {
+    display: grid;
+    gap: 0.65rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.cookie-option {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--section-rule);
+    border-radius: 0.15rem;
+    background: #171417;
+    cursor: pointer;
+}
+
+.cookie-option input[type="checkbox"] {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0.15rem 0 0;
+    accent-color: var(--brand-fill);
+    cursor: pointer;
+}
+
+.cookie-option input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--warm-ivory);
+    outline-offset: 2px;
+}
+
+.cookie-option strong {
+    color: var(--warm-ivory);
+    font-size: 0.95rem;
+}
+
+.cookie-option small {
+    display: block;
+    margin-block-start: 0.2rem;
+    color: var(--muted-ivory);
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
+.cookie-badge {
+    display: inline-block;
+    margin-inline-start: 0.4rem;
+    padding: 0.1rem 0.45rem;
+    border: 1px solid var(--control-border);
+    border-radius: 0.15rem;
+    color: var(--warm-ivory);
+    font-style: normal;
+    font-size: 0.75rem;
+}
+
 .cookie-actions {
     flex-shrink: 0;
+    justify-content: flex-end;
 }
 
 html:has(.cookie-notice:not([hidden])) {
-    scroll-padding-bottom: 10rem;
+    scroll-padding-bottom: 12rem;
 }
 
 body:has(.cookie-notice:not([hidden])) .site-footer {
-    margin-block-end: 7.5rem;
+    margin-block-end: 9rem;
 }
 
 @media (max-width: 42rem) {
@@ -1130,20 +1442,15 @@ body:has(.cookie-notice:not([hidden])) .site-footer {
         grid-template-areas: "contact" "summary" "actions";
     }
 
-    .cookie-notice {
-        align-items: stretch;
-        flex-direction: column;
-    }
-
     .cookie-actions .shop-button {
-        flex: 1;
+        flex: 1 1 auto;
     }
 
     html:has(.cookie-notice:not([hidden])) {
-        scroll-padding-bottom: 15rem;
+        scroll-padding-bottom: 16rem;
     }
 
     body:has(.cookie-notice:not([hidden])) .site-footer {
-        margin-block-end: 13rem;
+        margin-block-end: 14rem;
     }
 }
