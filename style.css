@@ -919,7 +919,10 @@ main section {
 
 .shop-button:focus-visible,
 .shop-text-button:focus-visible,
-.checkout-form input:focus-visible {
+.checkout-form input:focus-visible,
+.contact-form input:focus-visible,
+.contact-form select:focus-visible,
+.contact-form textarea:focus-visible {
     outline: 2px solid var(--warm-ivory);
     outline-offset: 3px;
 }
@@ -1061,6 +1064,87 @@ main section {
     color: var(--warm-ivory);
     font-family: "IBM Plex Mono", ui-monospace, monospace;
     white-space: nowrap;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: start;
+    gap: 1.5rem clamp(2rem, 5vw, 4.5rem);
+    margin-block-start: 2rem;
+}
+
+.contact-layout .info-section {
+    margin-block-start: 0;
+}
+
+.contact-form {
+    display: grid;
+    gap: 1.1rem;
+    margin-block-start: 1.25rem;
+}
+
+.form-field label {
+    display: block;
+    margin-block-end: 0.4rem;
+    color: var(--muted-ivory);
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--control-border);
+    border-radius: 0.15rem;
+    background: #1b181b;
+    color: var(--warm-ivory);
+    font: inherit;
+}
+
+.contact-form textarea {
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.contact-form [aria-invalid="true"] {
+    border-color: var(--error-accent);
+}
+
+.form-note {
+    margin: 0;
+    font-size: 0.9375rem;
+}
+
+.contact-success {
+    margin-block-start: 1.5rem;
+    padding: 1.15rem 1.25rem;
+    border: 1px solid var(--control-border);
+    border-radius: 0.2rem;
+    background: #171417;
+}
+
+.contact-success[hidden] {
+    display: none;
+}
+
+.contact-success:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.contact-success:focus-visible {
+    outline: 2px solid var(--warm-ivory);
+    outline-offset: 3px;
+}
+
+.contact-success h3 {
+    margin: 0;
+    font-family: var(--heading-font);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.15;
 }
 
 .site-footer {
@@ -1361,6 +1445,22 @@ main section {
     line-height: 1.45;
 }
 
+.cookie-notice a {
+    color: var(--warm-ivory);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    transition: color 180ms ease;
+}
+
+.cookie-notice a:hover {
+    color: var(--crimson-highlight);
+}
+
+.cookie-notice a:focus-visible {
+    outline: 2px solid var(--warm-ivory);
+    outline-offset: 2px;
+}
+
 .cookie-fieldset {
     display: grid;
     gap: 0.65rem;
@@ -1430,6 +1530,12 @@ html:has(.cookie-notice:not([hidden])) {
 
 body:has(.cookie-notice:not([hidden])) .site-footer {
     margin-block-end: 9rem;
+}
+
+@media (max-width: 52rem) {
+    .contact-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 @media (max-width: 42rem) {

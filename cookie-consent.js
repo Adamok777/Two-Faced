@@ -110,7 +110,7 @@
         <div class="cookie-header">
             <div>
                 <h2 id="cookie-notice-title">Cookie- &amp; Speicher-Einstellungen</h2>
-                <p>Notwendiger Speicher hält deinen Warenkorb am Laufen. Optionale Kategorien kannst du selbst festlegen und jederzeit im Footer wieder ändern.</p>
+                <p>Notwendiger Speicher hält deinen Warenkorb am Laufen. Optionale Kategorien kannst du selbst festlegen und jederzeit im Footer ändern. Mehr Infos in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
             </div>
             <button type="button" class="shop-text-button cookie-close" data-cookie-close hidden>Schließen</button>
         </div>

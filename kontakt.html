@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kontakt | Two Faced</title>
+    <link rel="stylesheet" href="style.css?v=5">
+    <script src="studio-fluid.js?v=3" defer></script>
+    <script src="page-motion.js?v=3" defer></script>
+    <script src="cookie-consent.js?v=4" defer></script>
+    <script src="contact.js" defer></script>
+</head>
+<body id="top">
+    <header class="site-header">
+        <a class="studio-name" href="index.html#top" aria-label="Absurd Studio – Startseite">
+            <img src="images/absurd-studio-logo.svg" width="768" height="154" alt="Absurd Studio">
+            <img class="studio-name-fill" src="images/absurd-studio-logo-fill.svg" width="768" height="154" alt="" aria-hidden="true">
+        </a>
+
+        <nav class="site-nav" aria-label="Hauptnavigation">
+            <ul>
+                <li><a href="index.html#top"><span>Start</span></a></li>
+                <li><a href="news.html"><span>News</span></a></li>
+                <li><a href="about.html"><span>Über uns</span></a></li>
+                <li><a href="index.html#story"><span>Story</span></a></li>
+                <li><a href="index.html#characters"><span>Charaktere</span></a></li>
+                <li><a href="index.html#locations"><span>Orte</span></a></li>
+                <li><a href="index.html#tapes"><span>VHS-Kapitel</span></a></li>
+                <li><a href="products.html"><span>Produkte</span></a></li>
+                <li><a href="products.html#basket"><span>Warenkorb</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1" class="standalone-page">
+        <h1 data-reveal>Kontakt</h1>
+        <p data-reveal>Du hast Fragen zu <cite>Two Faced</cite>, zu deiner Bestellung, zu den Lizenzen oder möchtest eine Barriere melden? Schreib mir einfach über das Formular oder direkt per E-Mail.</p>
+
+        <div class="contact-layout">
+            <section class="page-entry info-section contact-form-section" aria-labelledby="contact-form-title" data-reveal>
+                <h2 id="contact-form-title">Nachricht schreiben</h2>
+                <form class="contact-form" id="contact-form" novalidate>
+                    <div class="form-field">
+                        <label for="contact-name">Name</label>
+                        <input type="text" id="contact-name" name="name" autocomplete="name" aria-describedby="contact-name-error" required>
+                        <p id="contact-name-error" class="form-error" role="alert" hidden></p>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="contact-email">E-Mail-Adresse</label>
+                        <input type="email" id="contact-email" name="email" autocomplete="email" aria-describedby="contact-email-error" required>
+                        <p id="contact-email-error" class="form-error" role="alert" hidden></p>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="contact-topic">Thema</label>
+                        <select id="contact-topic" name="topic">
+                            <option value="spiel">Frage zum Spiel oder Kauf</option>
+                            <option value="support">Technischer Support</option>
+                            <option value="recht">Lizenz, Marke oder Urheberrecht</option>
+                            <option value="datenschutz">Datenschutz oder Barrierefreiheit</option>
+                            <option value="sonstiges">Sonstiges</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="contact-message">Nachricht</label>
+                        <textarea id="contact-message" name="message" rows="5" aria-describedby="contact-message-error" required></textarea>
+                        <p id="contact-message-error" class="form-error" role="alert" hidden></p>
+                    </div>
+
+                    <p class="form-note">Hinweis: Dieses Formular ist Teil der statischen Webshop-Demo und sendet keine Daten an einen Server. Infos zur Datenverarbeitung stehen in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+
+                    <div class="shop-actions">
+                        <button class="shop-button shop-button-primary" type="submit">Nachricht senden</button>
+                    </div>
+                </form>
+
+                <div id="contact-success" class="contact-success" role="status" tabindex="-1" hidden>
+                    <h3>Nachricht in der Demo erfasst</h3>
+                    <p id="contact-success-text"></p>
+                </div>
+            </section>
+
+            <section class="page-entry info-section contact-details-section" aria-labelledby="contact-details-title" data-reveal>
+                <h2 id="contact-details-title">Direkter Kontakt</h2>
+                <dl class="product-details">
+                    <dt>Unternehmen</dt>
+                    <dd>Absurd Studio (Einzelunternehmen / EPU)</dd>
+                    <dt>Inhaber</dt>
+                    <dd>Adam Novak</dd>
+                    <dt>Anschrift</dt>
+                    <dd>Wiedner Hauptstraße 42/7, 1040 Wien, Österreich</dd>
+                    <dt>E-Mail</dt>
+                    <dd><a href="mailto:kontakt@absurd-studio.at">kontakt@absurd-studio.at</a></dd>
+                    <dt>Telefon</dt>
+                    <dd><a href="tel:+4315550142">+43 1 555 0142</a></dd>
+                    <dt>Antwortzeit</dt>
+                    <dd>Montag bis Freitag, 09:00–17:00 Uhr (per E-Mail meistens innerhalb von 1–2 Werktagen)</dd>
+                </dl>
+                <p>Alle vollständigen gewerbe- und medienrechtlichen Angaben findest du im <a href="impressum.html">Impressum</a>.</p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <nav class="footer-nav" aria-label="Fußnavigation">
+            <ul>
+                <li><a href="kontakt.html" aria-current="page">Kontakt</a></li>
+                <li><a href="impressum.html">Impressum</a></li>
+                <li><a href="datenschutz.html">Datenschutz</a></li>
+                <li><a href="lizenz.html">Lizenz</a></li>
+                <li><a href="urheberrecht.html">Urheberrecht</a></li>
+                <li><a href="barrierefreiheit.html">Barrierefreiheitserklärung</a></li>
+            </ul>
+        </nav>
+    </footer>
+</body>
+</html>
